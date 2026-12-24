@@ -101,7 +101,8 @@ window.SITE2 = {
 
   /* ---- Add NEW videos here (you do not need to touch data.js) ----
      reports: shows on the Reports page. The tab comes from "cats" below (or from the title words).
-     groups:  shows as a card in the Archive page sliders: explainers, informative, investigations.
+     groups:  shows as a card in the Archive page sliders: explainers, firsts, investigations.
+             (The Archive "Entertainment" row fills itself from the Reports Entertainment tab.)
      "cap" is the small red tag on the card. Newest first. */
   more: {
     reports: [
@@ -120,8 +121,9 @@ window.SITE2 = {
       { id: "92Ms-VUHetM", title: "Ali Raza & Sana Social Media Divorce Story | Demands Rs 20,000 For Interview" }
     ],
     groups: {
+      firsts:         [ { id: "8bYknFcSNQM" } ],
       explainers:     [ { id: "Gd--1hwyNHU" }, { id: "ztkmJnKi894" }, { id: "CvfTzc3V3zM" }, { id: "ei2lk3Jts_8" }, { id: "ncEBP4wxza8" }, { id: "MEt1XjxvpFQ", title: "What Is Hidden in The Economist's 2027 Cover?" }, { id: "fft6sH5J0ks", title: "Why Are Internet Cables Laid Under the Sea? | How Do They Get Damaged?" }, { id: "0WcOTC_U6xg", title: "Polio Workers Under Threat" } ],
-      investigations: [ { id: "Z0meKGW-ZQQ" }, { id: "92Ms-VUHetM", title: "Ali Raza & Sana Social Media Divorce Story | Demands Rs 20,000 For Interview", cap: "Expos\u00e9" } ]
+      investigations: [ { id: "zC51nPmh9S8" }, { id: "Z0meKGW-ZQQ" }, { id: "92Ms-VUHetM", title: "Ali Raza & Sana Social Media Divorce Story | Demands Rs 20,000 For Interview", cap: "Expos\u00e9" } ]
     }
   },
 

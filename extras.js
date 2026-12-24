@@ -43,23 +43,56 @@
     }
   }
 
+  /* which Reports tab a video belongs to (used by the Reports tabs and the Archive Entertainment row) */
+  function catOf(v, title) {
+    var W = D2.words || {}, O = D2.cats || {};
+    function has(t, list) { return (list || []).some(function (w) { return t.indexOf(w) > -1; }); }
+    if (O[v.id]) return O[v.id];
+    if (v.cat) return v.cat;
+    var t = (v.title || title || "").toLowerCase();
+    if (has(t, W.entertainment)) return "entertainment";
+    if (has(t, W.investigations)) return "investigations";
+    if (has(t, W.explainers)) return "explainers";
+    if (has(t, W.promotions)) return "promotions";
+    return "general";
+  }
+
+  /* ---------- Archive: Entertainment row = only videos from the Reports "Entertainment" tab ---------- */
+  var ent = page === "work" && document.querySelector('.grid[data-videos="entertainment"]');
+  if (ent) {
+    var saved = {}; try { saved = JSON.parse(get("ytTitles") || "{}"); } catch (e) {}
+    var addEnt = function (v, title) {
+      if (catOf(v, title) !== "entertainment") return;
+      var url = "https://www.youtube.com/watch?v=" + v.id;
+      ent.insertAdjacentHTML("beforeend", '<article class="card vcard"><a class="thumb" href="' + url + '" target="_blank" rel="noopener" aria-label="Watch on YouTube"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt=""></a>' +
+        '<div class="body"><span class="cap">Entertainment</span><p class="vt">' + esc(v.title || title || "Watch on YouTube") + '</p><a class="btn" href="' + url + '" target="_blank" rel="noopener">Watch on YouTube</a></div></article>');
+      window.dispatchEvent(new Event("resize"));   /* refresh the slider arrows */
+    };
+    var lookup = function (v) {
+      return fetch("https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + v.id))
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.title) return;
+          saved[v.id] = j.title; set("ytTitles", JSON.stringify(saved)); addEnt(v, j.title);
+        })
+        .catch(function () {});
+    };
+    var queue = [];
+    (D.videos || []).forEach(function (v) {
+      var forced = (D2.cats || {})[v.id] || v.cat;
+      if (forced && forced !== "entertainment") return;
+      if (v.title || saved[v.id]) addEnt(v, saved[v.id]); else queue.push(v);
+    });
+    var nextUp = function () { if (queue.length) lookup(queue.shift()).then(nextUp); };
+    for (var k = 0; k < 6; k++) nextUp();
+  }
+
   /* ---------- Reports: filter tabs ---------- */
   if (page === "videos") {
     var grid = document.getElementById("video-grid"), tabsEl = document.getElementById("rep-tabs");
-    var vids = D.videos || [], titles = {}, cur = "all", W = D2.words || {}, O = D2.cats || {};
+    var vids = D.videos || [], titles = {}, cur = "all";
     var TABS = [["all", "All"], ["investigations", "Investigations"], ["general", "General Reports"], ["explainers", "Explainers"], ["entertainment", "Entertainment"], ["promotions", "Promotions"]];
     var cache = {}; try { cache = JSON.parse(get("ytTitles") || "{}"); } catch (e) {}
-    function has(t, list) { t = (t || "").toLowerCase(); return (list || []).some(function (w) { return t.indexOf(w) > -1; }); }
-    function catOf(v) {
-      if (O[v.id]) return O[v.id];
-      if (v.cat) return v.cat;
-      var t = v.title || titles[v.id] || "";
-      if (has(t, W.entertainment)) return "entertainment";
-      if (has(t, W.investigations)) return "investigations";
-      if (has(t, W.explainers)) return "explainers";
-      if (has(t, W.promotions)) return "promotions";
-      return "general";
-    }
     function card(v) {
       var url = "https://www.youtube.com/watch?v=" + v.id, t = v.title || titles[v.id] || "Watch on YouTube";
       return '<article class="card vcard"><a class="thumb" href="' + url + '" target="_blank" rel="noopener" aria-label="Watch on YouTube"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt=""></a>' +
@@ -67,11 +100,11 @@
     }
     function draw() {
       var counts = { all: vids.length };
-      vids.forEach(function (v) { var c = catOf(v); counts[c] = (counts[c] || 0) + 1; });
+      vids.forEach(function (v) { var c = catOf(v, titles[v.id]); counts[c] = (counts[c] || 0) + 1; });
       tabsEl.innerHTML = TABS.map(function (t) {
         return '<button type="button" role="tab" data-c="' + t[0] + '" aria-selected="' + (t[0] === cur) + '">' + t[1] + "<small>" + (counts[t[0]] || 0) + "</small></button>";
       }).join("");
-      var list = vids.filter(function (v) { return cur === "all" || catOf(v) === cur; });
+      var list = vids.filter(function (v) { return cur === "all" || catOf(v, titles[v.id]) === cur; });
       grid.innerHTML = list.length ? list.map(card).join("") : '<p class="tabs-empty">Nothing in this tab yet.</p>';
     }
     if (grid && tabsEl) {
@@ -114,7 +147,7 @@
 
   /* ---------- sliders: video rows in the Archive page scroll sideways ---------- */
   document.querySelectorAll(page === "work" ? "main .grid" : ".grid[data-videos]").forEach(function (g) {
-    if (!g.children.length) return;
+    if (!g.children.length && g.getAttribute("data-videos") !== "entertainment") return;
     g.classList.add("slider");
     var w = document.createElement("div"); w.className = "slwrap";
     g.parentNode.insertBefore(w, g); w.appendChild(g);
