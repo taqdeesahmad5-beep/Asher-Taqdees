@@ -6,11 +6,9 @@
     ["about.html", "about", "About"],
     ["work.html", "work", "Archive"],
     ["videos.html", "videos", "Reports"],
-    ["feed.html", "feed", "Feed"],
     ["quiz.html", "quiz", "Quiz"],
     ["map.html", "map", "Story Map"],
-    ["ask.html", "ask", "Ask Me"],
-    ["recommended.html", "recommended", "Recommended"]
+    ["ask.html", "ask", "Ask Me"]
   ];
 
   var header = document.getElementById("site-header");
