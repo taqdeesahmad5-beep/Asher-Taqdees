@@ -105,22 +105,40 @@ window.SITE2 = {
      "cap" is the small red tag on the card. Newest first. */
   more: {
     reports: [
+      { id: "oOCQV3L_U30" },
+      { id: "Gd--1hwyNHU" },
+      { id: "ztkmJnKi894" },
+      { id: "CvfTzc3V3zM" },
+      { id: "Z0meKGW-ZQQ" },
+      { id: "zC51nPmh9S8" },
+      { id: "bnOa-mtLEWw" },
+      { id: "ei2lk3Jts_8" },
+      { id: "ncEBP4wxza8" },
       { id: "MEt1XjxvpFQ", title: "What Is Hidden in The Economist's 2027 Cover?" },
       { id: "fft6sH5J0ks", title: "Why Are Internet Cables Laid Under the Sea? | How Do They Get Damaged?" },
       { id: "0WcOTC_U6xg", title: "Polio Workers Under Threat" },
       { id: "92Ms-VUHetM", title: "Ali Raza & Sana Social Media Divorce Story | Demands Rs 20,000 For Interview" }
     ],
     groups: {
-      explainers:     [ { id: "MEt1XjxvpFQ", title: "What Is Hidden in The Economist's 2027 Cover?" }, { id: "fft6sH5J0ks", title: "Why Are Internet Cables Laid Under the Sea? | How Do They Get Damaged?" }, { id: "0WcOTC_U6xg", title: "Polio Workers Under Threat" } ],
-      investigations: [ { id: "92Ms-VUHetM", title: "Ali Raza & Sana Social Media Divorce Story | Demands Rs 20,000 For Interview", cap: "Expos\u00e9" } ]
+      explainers:     [ { id: "Gd--1hwyNHU" }, { id: "ztkmJnKi894" }, { id: "CvfTzc3V3zM" }, { id: "ei2lk3Jts_8" }, { id: "ncEBP4wxza8" }, { id: "MEt1XjxvpFQ", title: "What Is Hidden in The Economist's 2027 Cover?" }, { id: "fft6sH5J0ks", title: "Why Are Internet Cables Laid Under the Sea? | How Do They Get Damaged?" }, { id: "0WcOTC_U6xg", title: "Polio Workers Under Threat" } ],
+      investigations: [ { id: "Z0meKGW-ZQQ" }, { id: "92Ms-VUHetM", title: "Ali Raza & Sana Social Media Divorce Story | Demands Rs 20,000 For Interview", cap: "Expos\u00e9" } ]
     }
   },
 
   /* ---- Reports filter tabs ----
      Videos are sorted into tabs automatically from their titles.
      If one lands in the wrong tab, force it here:
-     "VIDEO_ID": "investigations" | "general" | "explainers" | "promotions" */
+     "VIDEO_ID": "investigations" | "general" | "explainers" | "entertainment" | "promotions" */
   cats: {
+    "oOCQV3L_U30": "general",
+    "Gd--1hwyNHU": "explainers",
+    "ztkmJnKi894": "explainers",
+    "CvfTzc3V3zM": "explainers",
+    "Z0meKGW-ZQQ": "investigations",
+    "zC51nPmh9S8": "general",
+    "bnOa-mtLEWw": "entertainment",
+    "ei2lk3Jts_8": "explainers",
+    "ncEBP4wxza8": "explainers",
     "MEt1XjxvpFQ": "explainers",
     "fft6sH5J0ks": "explainers",
     "YxPlcyfCnXg": "explainers",
@@ -139,6 +157,7 @@ window.SITE2 = {
 
   /* words in a title that decide the tab (lower case) */
   words: {
+    entertainment: ["safari park", "magic tricks", "wild rush"],
     investigations: ["drugs", "7553", "debt", "cheap ai", "ai tools", "basant", "boring water", "mafia", "scam", "investigat", "revelation"],
     explainers: ["explain", "why is", "why do", "why are", "what is", "how does"],
     promotions: ["launch", "campaign", "promo", "sponsor", "activation", "unveil", "brand"]

@@ -47,13 +47,14 @@
   if (page === "videos") {
     var grid = document.getElementById("video-grid"), tabsEl = document.getElementById("rep-tabs");
     var vids = D.videos || [], titles = {}, cur = "all", W = D2.words || {}, O = D2.cats || {};
-    var TABS = [["all", "All"], ["investigations", "Investigations"], ["general", "General Reports"], ["explainers", "Explainers"], ["promotions", "Promotions"]];
+    var TABS = [["all", "All"], ["investigations", "Investigations"], ["general", "General Reports"], ["explainers", "Explainers"], ["entertainment", "Entertainment"], ["promotions", "Promotions"]];
     var cache = {}; try { cache = JSON.parse(get("ytTitles") || "{}"); } catch (e) {}
     function has(t, list) { t = (t || "").toLowerCase(); return (list || []).some(function (w) { return t.indexOf(w) > -1; }); }
     function catOf(v) {
       if (O[v.id]) return O[v.id];
       if (v.cat) return v.cat;
       var t = v.title || titles[v.id] || "";
+      if (has(t, W.entertainment)) return "entertainment";
       if (has(t, W.investigations)) return "investigations";
       if (has(t, W.explainers)) return "explainers";
       if (has(t, W.promotions)) return "promotions";
